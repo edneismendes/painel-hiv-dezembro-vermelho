@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dezembro Vermelho — HIV/aids no Estado de São Paulo · Ednei Mendes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.css">
+<meta name="description" content="Dezembro Vermelho: HIV/aids no estado de São Paulo, com dados abertos do Ministério da Saúde. Mapas lado a lado, streamgraph e indicadores por território.">
+<link rel="stylesheet" href="dezembro-vermelho.css">
+<script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.js"></script>
+<script src="lib/azure-maps-swipe-map.min.js"></script>
+<script src="dv_dados.js"></script>
+<script src="dv_graficos.js"></script>
+</head>
+<body class="painelAberto">
+<!-- fundo com brilhos vermelhos: é o que o vidro do painel desfoca quando o mapa não carrega -->
+<div id="dvFundo" aria-hidden="true"></div>
+<div id="dvMapas">
+  <div id="dvMapaE" class="dvmapa"></div>
+  <div id="dvMapaD" class="dvmapa"></div>
+</div>
+
+<header id="dvTopo" class="vidro">
+  <svg class="laco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.4C9.3 8.9 7.3 6.9 7.3 4.9 7.3 3.4 8.5 2.4 9.9 2.4c1.2 0 2.1 1 2.1 2.2 0-1.2.9-2.2 2.1-2.2 1.4 0 2.6 1 2.6 2.5 0 2-2 4-4.7 6.5z" fill="#D9402A"/><path d="M12 11l-4.7 10.4M12 11l4.7 10.4" fill="none" stroke="#D9402A" stroke-width="2.7" stroke-linecap="round"/></svg>
+  <h1>Dezembro Vermelho<small>HIV/aids · Estado de São Paulo · dados abertos do Ministério da Saúde</small></h1>
+  <a id="dvVoltar" class="icone" href="https://edneimendes.com.br/" title="Voltar ao portfólio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Portfólio</span></a>
+  <button id="dvBtnCamadas" type="button" class="icone" aria-expanded="false" aria-controls="dvCamadas" title="Camadas do mapa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 21.8 7.7 12 13.2 2.2 7.7z"/><path d="M2.2 11.6 12 17.1l9.8-5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M2.2 15.8 12 21.3l9.8-5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+    <span>Camadas</span>
+  </button>
+  <button id="dvBtnPainel" type="button" class="icone" aria-pressed="true" title="Mostrar ou ocultar o painel de indicadores">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14.5 3.5v17" stroke="currentColor" stroke-width="1.9"/><path d="M6.5 15.5v-3M9.5 15.5v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>Painel</span>
+  </button>
+  <button id="dvBtnFechar" type="button" class="icone" hidden title="Voltar ao Mapa da Saúde" aria-label="Fechar o widget">✕</button>
+</header>
+
+<section id="dvCamadas" class="vidro" hidden aria-label="Camadas do mapa"></section>
+<div id="dvLegE" class="dvlegenda vidro" aria-live="polite"></div>
+<div id="dvLegD" class="dvlegenda vidro" aria-live="polite"></div>
+
+<aside id="dvPainel" class="vidro" aria-label="Indicadores de HIV/aids">
+  <div id="dvPainelCorpo">
+    <div id="dvCarregando">Carregando os dados do Ministério da Saúde…</div>
+  </div>
+</aside>
+
+<div id="dvMsg" hidden></div>
+<div id="dvTip" hidden></div>
+<script src="dv_app.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+/* Dezembro Vermelho (HIV/aids): tema vermelho + vidro líquido ("liquid glass"). Paleta pedida: #FFEC9D #FAC881 #F4A464 #E87444 #D9402A #BF2729 #912534 #64243E #3D1B28 #161212 */
+:root{--p0:#FFEC9D;--p1:#FAC881;--p2:#F4A464;--p3:#E87444;--p4:#D9402A;--p5:#BF2729;--p6:#912534;--p7:#64243E;--p8:#3D1B28;--p9:#161212;
+  --txt:rgba(255,255,255,.93);--mut:rgba(255,255,255,.62);--painelW:480px;--topoH:64px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--p9);color:var(--txt);font:13px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* fundo: aparece enquanto o mapa não carrega (ou sem chave) e dá o que desfocar ao vidro */
+#dvFundo{position:fixed;inset:0;background:radial-gradient(60% 50% at 18% 20%,rgba(217,64,42,.55),transparent 70%),radial-gradient(50% 45% at 82% 78%,rgba(191,39,41,.5),transparent 70%),radial-gradient(40% 40% at 60% 15%,rgba(244,164,100,.28),transparent 70%),linear-gradient(160deg,#2a1218,#161212 60%,#3D1B28)}
+#dvMapas{position:fixed;inset:0}
+.dvmapa{position:absolute;inset:0}
+
+/* ---- vidro líquido ---- */
+.vidro{position:absolute;z-index:20;color:var(--txt);border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,rgba(217,64,42,.11));
+  -webkit-backdrop-filter:blur(26px) saturate(185%) brightness(.92);backdrop-filter:blur(26px) saturate(185%) brightness(.92);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.12),0 18px 48px rgba(10,2,4,.5),0 2px 6px rgba(10,2,4,.35)}
+.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.22),transparent 55%),radial-gradient(90% 60% at 100% 110%,rgba(255,236,157,.10),transparent 60%)}
+
+/* ---- topo ---- */
+#dvTopo{top:12px;left:12px;height:var(--topoH);display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;max-width:calc(100% - var(--painelW) - 36px)}
+body:not(.painelAberto) #dvTopo{max-width:calc(100% - 24px)}
+#dvTopo .laco{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 6px rgba(217,64,42,.7))}
+#dvTopo h1{margin:0 6px 0 0;font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.1;white-space:nowrap;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+#dvTopo h1 small{display:block;font-weight:400;font-size:10.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icone{position:relative;flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:background .15s,border-color .15s}
+.icone:hover,.icone[aria-expanded=true],.icone[aria-pressed=true]{background:rgba(217,64,42,.42);border-color:rgba(255,236,157,.7)}
+.icone svg{width:20px;height:20px;fill:currentColor;flex:none}
+.icone span{font-weight:600;font-size:13px}
+#dvBtnFechar{width:40px;padding:0;justify-content:center;font-size:17px}
+
+/* ---- painel de camadas ---- */
+#dvCamadas{top:calc(var(--topoH) + 22px);left:12px;width:368px;max-height:calc(100% - var(--topoH) - 44px);overflow:auto;padding:14px 14px 12px}
+#dvCamadas[hidden]{display:none}
+#dvCamadas h2,#dvPainel h2{margin:0 0 8px;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.dvlado{margin-top:12px;padding:10px;border-radius:14px;background:rgba(10,3,5,.28);border:1px solid rgba(255,255,255,.14);position:relative;z-index:1}
+.dvlado h3{margin:0 0 7px;font-size:12px;display:flex;align-items:center;gap:7px}
+.dvlado h3 i{width:11px;height:11px;border-radius:3px;background:var(--p3);display:inline-block}
+.dvlado.d h3 i{background:var(--p1)}
+.dvlado .nota{margin:7px 1px 0;font-size:11px;line-height:1.35;color:var(--mut)}
+.campo{display:flex;flex-direction:column;gap:3px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);position:relative;z-index:1}
+.campo>select,.campo>input[type=range]{text-transform:none;letter-spacing:0;color:var(--txt)}
+select{width:100%;padding:7px 8px;border-radius:10px;background:rgba(14,5,8,.55);border:1px solid rgba(255,255,255,.2);outline:none}
+select:focus{border-color:var(--p1)}
+select option,select optgroup{background:#2a1218;color:#fff}
+select:disabled{opacity:.45}
+.dvlinha{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:6px}
+.dvseg{display:flex;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.22);position:relative;z-index:1}
+.dvseg button{flex:1;padding:7px 4px;background:rgba(255,255,255,.07);border:0;border-right:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:600}
+.dvseg button:last-child{border-right:0}
+.dvseg button.on{background:linear-gradient(180deg,var(--p4),var(--p5));color:#fff}
+.dvbtn{margin-top:10px;width:100%;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-weight:600;position:relative;z-index:1}
+.dvbtn:hover{background:rgba(217,64,42,.4)}
+input[type=range]{accent-color:var(--p3);width:100%}
+
+/* ---- legendas dos mapas ---- */
+.dvlegenda{bottom:26px;width:268px;padding:10px 12px 11px;border-radius:16px;font-size:11.5px;pointer-events:none}
+#dvLegE{left:12px}#dvLegD{right:calc(var(--painelW) + 24px)}
+body:not(.painelAberto) #dvLegD{right:12px}
+.dvlegenda .tit{font-weight:700;font-size:12px;line-height:1.25;position:relative;z-index:1}
+.dvlegenda .sub{color:var(--mut);font-size:10.5px;margin-top:2px;position:relative;z-index:1}
+.dvlegenda .blocos{display:flex;margin:8px 0 3px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35);position:relative;z-index:1}
+.dvlegenda .blocos i{flex:1;height:11px}
+.dvlegenda .rotulos{display:flex;justify-content:space-between;color:var(--mut);font-size:10px;position:relative;z-index:1}
+.dvlegenda .aviso{margin-top:6px;color:var(--p1);font-size:10.5px;position:relative;z-index:1}
+
+/* ---- painel lateral ---- */
+#dvPainel{top:12px;right:12px;bottom:12px;width:var(--painelW);max-width:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden}
+body:not(.painelAberto) #dvPainel{display:none}
+#dvPainelCorpo{position:relative;z-index:1;flex:1;overflow:auto;padding:14px 14px 16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+#dvCarregando{padding:40px 10px;text-align:center;color:var(--mut)}
+#dvCarregando.erro{color:var(--p1)}
+.dvfiltros{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:12px;border-radius:16px;background:rgba(10,3,5,.3);border:1px solid rgba(255,255,255,.15)}
+.dvfiltros h2{grid-column:1/-1;margin:0 0 -2px;display:flex;justify-content:space-between;align-items:center}
+.dvfiltros h2 button{padding:3px 9px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:11px;text-transform:none;letter-spacing:0;color:var(--txt)}
+.dvfiltros h2 button:hover{background:rgba(217,64,42,.4)}
+.dvfiltros .larg{grid-column:1/-1}
+.dvchips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
+.dvchips span{padding:3px 9px;border-radius:99px;background:rgba(217,64,42,.35);border:1px solid rgba(255,236,157,.4);font-size:11px}
+.dvchips span.leve{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--mut)}
+
+.dvcard{margin-top:12px;border-radius:18px;background:rgba(10,3,5,.26);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.dvcard>summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.dvcard>summary::-webkit-details-marker{display:none}
+.dvcard>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--p2);border-bottom:2px solid var(--p2);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.dvcard[open]>summary::before{transform:rotate(45deg)}
+.dvcard>summary small{font-weight:400;color:var(--mut);font-size:11px;margin-left:auto;text-align:right}
+.dvcard .corpo{padding:0 12px 13px}
+.dvcard .leg{margin:0 2px 8px;color:var(--mut);font-size:11px;line-height:1.4}
+.dvcard h4{margin:12px 2px 4px;font-size:11px;color:var(--p1);letter-spacing:.3px;font-weight:700}
+.dvcard .fonte{margin:8px 2px 0;font-size:10.5px;color:var(--mut);line-height:1.4}
+.dvsvg{display:block;overflow:visible}
+.dvsvg [data-tip]{cursor:pointer}
+.dvsvg .seg:hover{filter:brightness(1.25);stroke:#fff}
+.dvsvg circle[data-id]:hover{stroke:#fff;stroke-width:1.5;fill-opacity:.95}
+
+.dvkpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.dvkpi{padding:10px 10px 9px;border-radius:15px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.dvkpi b{display:block;font-size:21px;line-height:1.1;font-weight:700;color:var(--p0)}
+.dvkpi span{display:block;font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.25}
+.dvkpi em{display:block;font-style:normal;font-size:10px;margin-top:3px;color:var(--p2)}
+.dvkpi em.ok{color:#9ad6a5}
+
+.dvseg2{display:flex;gap:6px;margin:0 0 8px}
+.dvseg2 button{padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:11.5px}
+.dvseg2 button.on{background:var(--p4);border-color:var(--p1);color:#fff}
+
+.dvbh{display:flex;flex-direction:column;gap:3px}
+.dvbh-l{display:grid;grid-template-columns:104px 1fr 44px;gap:7px;align-items:center;padding:3px 5px;border-radius:9px;background:transparent;border:1px solid transparent;text-align:left}
+.dvbh-l:hover{background:rgba(255,255,255,.07)}
+.dvbh-l.on{background:rgba(217,64,42,.3);border-color:rgba(255,236,157,.55)}
+.dvbh-l .rot{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvbh-l .bar{height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.dvbh-l .bar i{display:block;height:100%;border-radius:5px}
+.dvbh-l .val{text-align:right;font-size:11.5px;font-weight:700}
+
+.dvcasc{display:flex;flex-direction:column;gap:9px}
+.dvcasc-l{display:grid;grid-template-columns:124px 1fr 46px;gap:8px;align-items:center}
+.dvcasc-l .rot{font-size:11.5px;line-height:1.2}.dvcasc-l .rot small{display:block;color:var(--mut);font-size:10px}
+.dvcasc-l .bar{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.1)}
+.dvcasc-l .bar i{display:block;height:100%;border-radius:8px}
+.dvcasc-l .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.85}
+.dvcasc-l .bar b.br{background:var(--p0);width:3px;border-radius:2px}
+.dvcasc-l .val{text-align:right;font-weight:700;font-size:13px}
+.dvleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 2px 0;font-size:10.5px;color:var(--mut)}
+.dvleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dvleg i.m{background:#fff;width:3px;height:11px;border-radius:1px}.dvleg i.b{background:var(--p0);width:3px;height:11px;border-radius:1px}
+
+.dvtrans{display:flex;flex-direction:column;gap:11px}
+.dvtrans .linha{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center}
+.dvtrans .rot{font-size:11.5px;line-height:1.2}
+.dvtrans .rot small{display:block;color:var(--mut);font-size:10px}
+.dvtrans .trio{display:flex;flex-direction:column;gap:3px}
+.dvtrans .b{display:grid;grid-template-columns:1fr 38px;gap:6px;align-items:center}
+.dvtrans .b div{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.dvtrans .b i{display:block;height:100%;border-radius:4px}
+.dvtrans .b span{font-size:11px;text-align:right;font-weight:700}
+.dvnota{margin:6px 2px 0;padding:8px 10px;border-radius:12px;background:rgba(255,236,157,.1);border:1px solid rgba(255,236,157,.28);font-size:11px;line-height:1.4;color:rgba(255,255,255,.82)}
+.dvlista{margin:4px 2px 0;padding-left:16px;color:rgba(255,255,255,.8);font-size:11px;line-height:1.45}
+.dvlista li{margin:3px 0}
+
+/* ---- balão e mensagens ---- */
+#dvMsg{position:fixed;z-index:25;left:50%;top:50%;transform:translate(-50%,-50%);max-width:560px;padding:20px 24px;text-align:center;line-height:1.55;border-radius:20px;background:rgba(22,8,11,.78);border:1px solid rgba(255,236,157,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#dvMsg[hidden]{display:none}
+#dvMsg code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px}
+
+/* controles do Azure Maps: saem de baixo do painel e do topo flutuante */
+#dvMapaD .atlas-control-container .top-right,#dvMapaD .atlas-control-container .bottom-right{right:calc(var(--painelW) + 24px)}
+body:not(.painelAberto) #dvMapaD .atlas-control-container .top-right,body:not(.painelAberto) #dvMapaD .atlas-control-container .bottom-right{right:12px}
+#dvMapaD .atlas-control-container .top-right{top:12px}
+#dvMapaE .atlas-control-container .top-left{top:calc(var(--topoH) + 36px)}
+#dvMapaE .atlas-control-container .bottom-left{bottom:230px}
+
+@media (max-width:980px){
+  :root{--painelW:100%}
+  #dvPainel{top:auto;height:46%;right:0;left:0;bottom:0;width:100%;max-width:none;border-radius:22px 22px 0 0}
+  #dvTopo{max-width:calc(100% - 24px)}#dvTopo h1 small{display:none}
+  .dvlegenda{bottom:calc(46% + 10px);width:200px}#dvLegD{right:12px}
+  body:not(.painelAberto) .dvlegenda{bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:1150px){#dvTopo .icone:not(#dvBtnFechar) span{display:none}#dvTopo .icone:not(#dvBtnFechar){width:40px;padding:0;justify-content:center}}
+#dvVoltar{color:inherit;text-decoration:none}
+
+/* painel <-> mapa: região em foco, indicadores clicáveis, ranking e chips removíveis */
+.dvhl{filter:brightness(1.25)}
+svg circle.dvhl{fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:2.4}
+[data-clique]{cursor:pointer}
+.dvkpi{text-align:left;font:inherit;color:inherit;cursor:pointer}
+.dvkpi:hover{border-color:rgba(255,236,157,.7)}
+.dvkpi.on{border-color:var(--p0);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px var(--p0)}
+.dvdica{margin:8px 2px 0;font-size:10.5px;color:var(--mut);line-height:1.35}
+.dvchips button{padding:3px 8px 3px 9px;border-radius:99px;background:rgba(217,64,42,.35);border:1px solid rgba(255,236,157,.4);font-size:11px;cursor:pointer}
+.dvchips button b{font-size:9px;opacity:.7;margin-left:2px}
+.dvchips button:hover{background:rgba(217,64,42,.6)}
+.dvchips button:hover b{opacity:1}
+.dvrank{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.dvrk{display:grid;grid-template-columns:18px minmax(0,1fr) 62px 48px;gap:7px;align-items:center;padding:3px 6px;border-radius:9px;background:transparent;border:1px solid transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.dvrk:hover,.dvrk.dvhl{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);filter:none}
+.dvrk.on{background:rgba(217,64,42,.3);border-color:rgba(255,236,157,.55)}
+.dvrk .pos{font-size:10px;color:var(--mut);text-align:right}
+.dvrk .rot{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvrk .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.dvrk .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--p3),var(--p5))}
+.dvrk .val{text-align:right;font-size:11.5px;font-weight:700}
+.dvrk-sep{text-align:center;color:var(--mut);font-size:11px;line-height:1}
+
+/* ---- tooltips e popup em vidro líquido (mesma linguagem do painel) ---- */
+#dvTip{position:fixed;z-index:60;pointer-events:none;max-width:310px;padding:10px 14px 10px 13px;border-radius:17px;font-size:12px;line-height:1.3;color:var(--txt);overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 48%,rgba(217,64,42,.24)),rgba(26,9,13,.52);
+  -webkit-backdrop-filter:blur(20px) saturate(200%) brightness(.78);backdrop-filter:blur(20px) saturate(200%) brightness(.78);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 1px 0 0 rgba(255,255,255,.14),0 16px 38px rgba(10,2,4,.55),0 2px 8px rgba(10,2,4,.4);
+  animation:dvTipIn .16s cubic-bezier(.2,.85,.25,1)}
+#dvTip::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(130% 80% at 8% -20%,rgba(255,255,255,.34),transparent 55%),radial-gradient(80% 60% at 100% 120%,rgba(255,236,157,.16),transparent 60%)}
+#dvTip>*{position:relative}
+@keyframes dvTipIn{from{opacity:0;transform:translateY(5px) scale(.95)}to{opacity:1;transform:none}}
+.tp-t,.tp-l,.tp-x{display:block}
+.tp-t{font-weight:700;font-size:12.5px;letter-spacing:.1px;margin-bottom:3px;text-shadow:0 1px 6px rgba(10,2,4,.45)}
+.tp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 10px currentColor,0 0 0 2px rgba(10,2,4,.25)}
+.tp-l{display:flex;align-items:baseline;gap:9px}
+.tp-k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.tp-v{font-size:15px;font-weight:700;color:var(--p0);text-shadow:0 1px 8px rgba(217,64,42,.5)}
+.tp-x{margin-top:3px;font-size:10.5px;color:var(--mut)}
+/* popup do Azure Maps */
+.dvmapa .popup-content-container{position:relative;overflow:hidden;min-width:230px;max-width:290px;border-radius:20px!important;color:var(--txt)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 48%,rgba(217,64,42,.26)),rgba(26,9,13,.55)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(200%) brightness(.76);backdrop-filter:blur(24px) saturate(200%) brightness(.76);
+  border:1px solid rgba(255,255,255,.3)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 20px 50px rgba(10,2,4,.6),0 3px 10px rgba(10,2,4,.4)!important;
+  animation:dvTipIn .2s cubic-bezier(.2,.85,.25,1)}
+.dvmapa .popup-content-container::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(130% 70% at 8% -15%,rgba(255,255,255,.32),transparent 55%),radial-gradient(80% 60% at 100% 120%,rgba(255,236,157,.14),transparent 60%)}
+.dvmapa .popup-arrow{display:none!important}
+.dvmapa .popup-close{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:13px;line-height:1;cursor:pointer;z-index:2}
+.dvmapa .popup-close:hover{background:rgba(217,64,42,.55)!important}
+.dvpop{position:relative;font:12px/1.4 "Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);padding:13px 16px 12px}
+.dvpop b.n{display:block;font-size:13.5px;margin:0 28px 4px 0;text-shadow:0 1px 6px rgba(10,2,4,.45)}
+.dvpop .v{font-size:24px;font-weight:700;line-height:1.15;color:var(--p0);text-shadow:0 1px 10px rgba(217,64,42,.55)}
+.dvpop .ch{display:inline-block;margin-top:5px;padding:2px 9px;border-radius:99px;font-size:10.5px;color:var(--txt);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.dvpop table{border-collapse:collapse;margin-top:9px;width:100%;font-size:11.5px}
+.dvpop td{padding:3px 0;border-top:1px solid rgba(255,255,255,.14)}.dvpop td+td{text-align:right;font-weight:700;padding-left:12px;color:var(--p0)}
+.dvpop small{display:block;color:var(--mut);margin-top:9px;font-size:10.5px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){#dvTip,.dvmapa .popup-content-container{animation:none}}
