@@ -467,7 +467,11 @@
       '<li><b>Taxa de detecção</b> = diagnósticos ÷ população SEADE × 100 mil (2025 = 2024 × crescimento do NIES-Pop). A faixa de 15 a 19 anos é dividida entre 13–17 e 18–24 (3/5 e 2/5). Sem taxa quando o filtro é raça/cor ou escolaridade (não há população por essas categorias).</li>' +
       '<li><b>Cascata do HIV (BI)</b>, <b>PQAVS 12</b>, <b>PrEP</b> e <b>PEP</b>: camadas por município de residência ou do serviço; não respondem aos filtros demográficos.</li>' +
       '<li><b>Sinan/aids SP</b> e os sumários de <b>Brasil</b> e da <b>população trans</b> são séries e números prontos do Ministério, sem recorte municipal.</li>' +
-      '<li>Percentuais com menos de 5 pessoas no denominador não são mostrados; camadas por município exigem 10 a 20 pessoas. O recorte por região não é causal: compare tendências, não posições absolutas.</li></ul>';
+      '<li>Percentuais com menos de 5 pessoas no denominador não são mostrados; camadas por município exigem 10 a 20 pessoas. O recorte por região não é causal: compare tendências, não posições absolutas.</li></ul>' +
+      '<h4>Onde baixar os dados</h4><ul class="dvlista dvfontes">' +
+      '<li><a href="https://www.gov.br/saude/pt-br/composicao/svsa/cnie/painel-hiv" target="_blank" rel="noopener">Painel HIV</a>: Ministério da Saúde, SVSA/CNIE (PIMC, cascata, PrEP e PEP).</li>' +
+      '<li><a href="https://www.gov.br/saude/pt-br/composicao/svsa/cnie" target="_blank" rel="noopener">Painéis da CNIE</a>: Coordenação-Geral de Informações e Análises Epidemiológicas.</li>' +
+      '<li><a href="https://www.gov.br/aids/pt-br/assuntos/hiv-aids/materiais-informativos" target="_blank" rel="noopener">Materiais informativos de HIV/aids</a>: Dathi, sumários e boletins.</li></ul>';
   }
 
   // ------------------------------------------------------------------ ciclo de atualização

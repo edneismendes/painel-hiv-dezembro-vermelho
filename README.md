@@ -44,6 +44,12 @@ Keys never live in the code: the API reads environment variables. Locally, use `
 
 All data comes from public downloads by Brazil's Ministry of Health (Department of HIV/AIDS, Tuberculosis, Viral Hepatitis and STIs, Dathi: PIMC, PrEP, PEP, HIV care cascade and PQAVS panels, and Sinan AIDS tables), plus SEADE population estimates. The repository holds only aggregated counts; the municipality is the place of care.
 
+Where to download the data (public panels):
+
+- [HIV panel](https://www.gov.br/saude/pt-br/composicao/svsa/cnie/painel-hiv), Ministry of Health, SVSA/CNIE
+- [CNIE panels](https://www.gov.br/saude/pt-br/composicao/svsa/cnie), General Coordination of Epidemiological Information and Analysis
+- [HIV/AIDS information materials](https://www.gov.br/aids/pt-br/assuntos/hiv-aids/materiais-informativos), Dathi summaries and bulletins
+
 ## Contributing
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; every change reaches `master` through a pull request reviewed by the maintainer. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and report vulnerabilities as described in [SECURITY.md](SECURITY.md).
