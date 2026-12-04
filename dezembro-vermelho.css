@@ -141,6 +141,8 @@ body:not(.painelAberto) #dvPainel{display:none}
 .dvnota{margin:6px 2px 0;padding:8px 10px;border-radius:12px;background:rgba(255,236,157,.1);border:1px solid rgba(255,236,157,.28);font-size:11px;line-height:1.4;color:rgba(255,255,255,.82)}
 .dvlista{margin:4px 2px 0;padding-left:16px;color:rgba(255,255,255,.8);font-size:11px;line-height:1.45}
 .dvlista li{margin:3px 0}
+.dvlista a{color:#ff8a75;text-decoration:underline;text-underline-offset:2px}
+.dvlista a:hover{color:#fff}
 
 /* ---- balão e mensagens ---- */
 #dvMsg{position:fixed;z-index:25;left:50%;top:50%;transform:translate(-50%,-50%);max-width:560px;padding:20px 24px;text-align:center;line-height:1.55;border-radius:20px;background:rgba(22,8,11,.78);border:1px solid rgba(255,236,157,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
