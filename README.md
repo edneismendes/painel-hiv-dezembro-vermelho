@@ -42,7 +42,7 @@ Keys never live in the code: the API reads environment variables. Locally, use `
 
 ## Sources
 
-Brazil's Ministry of Health / Dathi (PIMC, PrEP, PEP, HIV care cascade, PQAVS), São Paulo State HIV/AIDS monitoring and SEADE population. Figures are aggregated; the municipality is the place of care.
+All data comes from public downloads by Brazil's Ministry of Health (Department of HIV/AIDS, Tuberculosis, Viral Hepatitis and STIs, Dathi: PIMC, PrEP, PEP, HIV care cascade and PQAVS panels, and Sinan AIDS tables), plus SEADE population estimates. The repository holds only aggregated counts; the municipality is the place of care.
 
 ## Contributing
 
